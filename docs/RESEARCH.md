@@ -25,6 +25,6 @@ Wrangler 对应 cloudflare/workers-sdk，Vercel 对应 vercel/vercel，数字是
 
 ## 本机来源盘点
 
-以 `cs cli scan --json`、`cs cli discover --json`、`brew leaves` 与可执行文件查找交叉核验；用户级工具优先，不把每个运行时依赖或配套子命令重复当成独立产品。私有安装路径、账号、凭据与内部脚本原文不进入公开仓库。
+以 `brew leaves` 与可执行文件查找交叉核验；用户级工具优先，不把每个运行时依赖或配套子命令重复当成独立产品。私有安装路径、账号、凭据与内部脚本原文不进入公开仓库。
 
 原始扫描与尚未识别的个人脚本存于 git 忽略的 `.local/`，用于后续本地人工审核。`locallyInstalled` 为建站时的安装存在性快照，不表示每个功能已运行测试，也不表示访客机器已安装。

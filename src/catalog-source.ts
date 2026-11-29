@@ -3,8 +3,7 @@
  *
  * 为什么要拆成两份：data/catalog.json 是纯手写数据文件，100 条目时 1340 行，
  * 超过 agent-eyes pre-commit 的 fileLength block 阈值（800 行）——只要它被
- * staged 就必然被拦，导致任何一条收录更新都提交不了（见 CS 单
- * t_202611250327044911f0）。
+ * staged 就必然被拦，导致任何一条收录更新都提交不了。
  *
  * 拆法与约束：
  *  · data/catalog.json 承载前半条目录，data/catalog.extra.json 承载后半条，

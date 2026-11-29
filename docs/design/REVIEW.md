@@ -62,4 +62,4 @@
 
 ## 流程记录
 
-`cs land --no-cleanup` 完成主干合入。合入时自动飞书通知返回 Bot Not Enabled，已记入 cs retro；发布、站点与 GitHub release 不受影响。
+本轮已合入主干。
