@@ -72,6 +72,7 @@ function staticCatalog(language: Language, path: string): string {
           item.maintainerType === "vendor" ? "厂商官方" : "社区项目",
           language,
         ),
+        maintainerTitle: translate("维护来源，不代表质量评级", language),
       }),
     )
     .join("");

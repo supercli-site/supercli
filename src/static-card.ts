@@ -21,6 +21,7 @@ export function staticCardMarkup(
     readonly vendor: string;
     readonly description: string;
     readonly maintainerLabel: string;
+    readonly maintainerTitle: string;
   },
 ): string {
   const icon = item.maintainerType;
@@ -29,7 +30,7 @@ export function staticCardMarkup(
   <span class="card-icon">${cardIconMarkup(item, `${texts.vendor} tool icon`)}</span>
   <div class="card-main">
     <h3><a class="card-title" href="${escape(href)}">${escape(texts.name)}</a></h3>
-    <p class="card-identity"><span class="vendor-name">${escape(texts.vendor)}</span><span class="source-badge" data-kind="${escape(icon)}" title="维护来源，不代表质量评级"><i data-lucide="${icon === "vendor" ? "building-2" : "users"}" aria-hidden="true"></i>${escape(texts.maintainerLabel)}</span></p>
+    <p class="card-identity"><span class="vendor-name">${escape(texts.vendor)}</span><span class="source-badge" data-kind="${escape(icon)}" title="${escape(texts.maintainerTitle)}"><i data-lucide="${icon === "vendor" ? "building-2" : "users"}" aria-hidden="true"></i>${escape(texts.maintainerLabel)}</span></p>
     <p class="description">${escape(texts.description)}</p>
   </div>
 </article>`;

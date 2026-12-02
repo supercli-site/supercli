@@ -25,6 +25,28 @@ const catalogData = [
 ];
 const english = JSON.parse(read("data/catalog.en.json"));
 
+test("English templates leave no untranslated Chinese UI text", () => {
+  const en = localizedPage(read("index.html"), "/", "en");
+  // 中文 is the intentional language-switch link to the Chinese version.
+  const residue = en
+    .replace(/中文/g, "")
+    .match(/[\u3400-\u9fff]+/g);
+  assert.equal(residue, null, `untranslated Chinese on English page: ${residue}`);
+  for (const enText of [
+    "Model rankings",
+    "View model rankings",
+    "Previous recommendation",
+    "Next recommendation",
+    "Footer navigation",
+    "Maintainer type, not a quality rating",
+  ])
+    assert.match(en, new RegExp(enText.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  // The same template in Chinese keeps the original wording and title.
+  const zh = localizedPage(read("index.html"), "/", "zh");
+  assert.match(zh, /模型排行/);
+  assert.match(zh, /title="维护来源，不代表质量评级"/);
+});
+
 test("every catalog entry has a distinct English description and no orphan translations", () => {
   assert.deepEqual(
     Object.keys(english).sort(),
