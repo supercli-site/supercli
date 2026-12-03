@@ -2,11 +2,11 @@
 
 ## 不改代码：填一张表单
 
-[推荐一个 CLI](https://github.com/webkubor/supercli/issues/new?template=cli.yml)，填写名称、工具链接、用途和推荐理由即可。需要 GitHub 账号，由 GitHub 处理登录；SuperCLI 不读取你的私有仓库，也不需要个人 Token。
+[推荐一个 CLI](https://github.com/supercli-site/supercli/issues/new?template=cli.yml)，填写名称、工具链接、用途和推荐理由即可。需要 GitHub 账号，由 GitHub 处理登录；SuperCLI 不读取你的私有仓库，也不需要个人 Token。
 
 可以是亲自使用过的工具，也可以是发现的新项目，请如实描述。安装说明、厂商图标和来源分类由维护者核验补齐。不要提交凭据、个人配置或无法公开的内部工具。
 
-[修正已有信息](https://github.com/webkubor/supercli/issues/new?template=correction.yml)也欢迎。
+[修正已有信息](https://github.com/supercli-site/supercli/issues/new?template=correction.yml)也欢迎。
 
 ## 投稿会怎样处理
 

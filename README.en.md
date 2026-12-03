@@ -9,9 +9,9 @@
 
 <p align="center">
   <a href="https://supercli.site"><img src="https://img.shields.io/badge/site-supercli.site-002fa7?style=flat-square" alt="Website"></a>
-  <a href="https://github.com/webkubor/supercli/releases"><img src="https://img.shields.io/github/v/release/webkubor/supercli?style=flat-square&color=coral" alt="Release"></a>
-  <a href="https://github.com/webkubor/supercli/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/webkubor/supercli/deploy.yml?style=flat-square&label=deploy" alt="Deploy"></a>
-  <a href="https://github.com/webkubor/supercli"><img src="https://img.shields.io/github/stars/webkubor/supercli?style=flat-square&color=ffcb47" alt="Stars"></a>
+  <a href="https://github.com/supercli-site/supercli/releases"><img src="https://img.shields.io/github/v/release/supercli-site/supercli?style=flat-square&color=coral" alt="Release"></a>
+  <a href="https://github.com/supercli-site/supercli/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/supercli-site/supercli/deploy.yml?style=flat-square&label=deploy" alt="Deploy"></a>
+  <a href="https://github.com/supercli-site/supercli"><img src="https://img.shields.io/github/stars/supercli-site/supercli?style=flat-square&color=ffcb47" alt="Stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-002fa7?style=flat-square" alt="License"></a>
   <a href="README.md"><img src="https://img.shields.io/badge/lang-中文-d4d4d4?style=flat-square" alt="Chinese"></a>
 </p>
@@ -70,7 +70,7 @@ SuperCLI is **manually curated with public evidence**:
 
 **No code required** — fill in a form:
 
-- [Recommend a CLI](https://github.com/webkubor/supercli/issues/new?template=cli.yml) · [Report a correction](https://github.com/webkubor/supercli/issues/new?template=correction.yml)
+- [Recommend a CLI](https://github.com/supercli-site/supercli/issues/new?template=cli.yml) · [Report a correction](https://github.com/supercli-site/supercli/issues/new?template=correction.yml)
 
 **Comfortable with Git** — open a pull request:
 
@@ -88,7 +88,7 @@ Details are in [CONTRIBUTING.md](CONTRIBUTING.md) and the [public inclusion stan
 Requires Node 24+ and pnpm 12.4.
 
 ```sh
-git clone git@github.com:webkubor/supercli.git
+git clone git@github.com:supercli-site/supercli.git
 cd supercli
 pnpm install --frozen-lockfile
 pnpm dev
@@ -115,7 +115,7 @@ pnpm sync:usage                       # npm downloads over the last 30 days
 - **Brand and design system**: [supercli.site/brand](https://supercli.site/brand) · [DESIGN.md](DESIGN.md) · [EXPERIENCE.md](EXPERIENCE.md)
 - **Icon origins**: [docs/ICONS.md](docs/ICONS.md)
 - **Configuration and FAQ**: [docs/CONFIGURATION.md](docs/CONFIGURATION.md) · [docs/FAQ.md](docs/FAQ.md) · [SECURITY.md](SECURITY.md)
-- **Changelog**: [CHANGELOG.md](CHANGELOG.md) · [Releases](https://github.com/webkubor/supercli/releases)
+- **Changelog**: [CHANGELOG.md](CHANGELOG.md) · [Releases](https://github.com/supercli-site/supercli/releases)
 
 All third-party names and trademarks belong to their owners. This is an independent community directory and does not imply vendor endorsement. The MIT license covers original code only.
 
@@ -123,6 +123,6 @@ All third-party names and trademarks belong to their owners. This is an independ
 
 <p align="center">
   <a href="https://supercli.site"><strong>supercli.site</strong></a> ·
-  <a href="https://github.com/webkubor/supercli/issues/new?template=cli.yml"><strong>Recommend a tool</strong></a> ·
-  <a href="https://github.com/webkubor/supercli"><strong>Star</strong></a>
+  <a href="https://github.com/supercli-site/supercli/issues/new?template=cli.yml"><strong>Recommend a tool</strong></a> ·
+  <a href="https://github.com/supercli-site/supercli"><strong>Star</strong></a>
 </p>

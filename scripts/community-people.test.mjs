@@ -44,11 +44,15 @@ test("recommendation quotes reject forged curators and sources", () => {
   forged[0].curator = "someone-else";
   assert.throws(() => validateRecommendations(forged, records, catalog));
   const moved = structuredClone(picks);
-  moved[0].evidence = "https://github.com/webkubor/supercli/issues/999";
+  moved[0].evidence = "https://github.com/supercli-site/supercli/issues/999";
   assert.throws(() => validateRecommendations(moved, records, catalog));
   const outsider = structuredClone(picks);
   outsider[0].evidence = "https://evil.test/issues/1";
   assert.throws(() => validateRecommendations(outsider, records, catalog));
+  // 迁移前的旧仓路径不再被接受：旧仓 issue 数字路径不重定向，出处会变成死链。
+  const legacy = structuredClone(picks);
+  legacy[0].evidence = "https://github.com/webkubor/supercli/issues/12";
+  assert.throws(() => validateRecommendations(legacy, records, catalog));
   const unknown = structuredClone(picks);
   unknown[0].id = "not-in-catalog";
   assert.throws(() => validateRecommendations(unknown, records, catalog));

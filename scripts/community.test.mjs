@@ -19,7 +19,7 @@ test("historical curation does not manufacture recommendations", () => {
       ...records[0],
       curatedBy: "maintainer",
       recommendedBy: null,
-      evidence: `https://github.com/webkubor/supercli/commit/${"a".repeat(40)}`,
+      evidence: `https://github.com/supercli-site/supercli/commit/${"a".repeat(40)}`,
     },
   ];
   assert.deepEqual(contributorCounts("recommendedBy", historical), []);
@@ -38,7 +38,7 @@ test("historical curation does not manufacture recommendations", () => {
     id: "new",
     addedAt: "2026-10-21T00:00:00Z",
     recommendedBy: "alice",
-    evidence: "https://github.com/webkubor/supercli/issues/12",
+    evidence: "https://github.com/supercli-site/supercli/issues/12",
   };
   assert.equal(recentEntries(1, [...historical, incoming])[0].id, "new");
   assert.deepEqual(
@@ -56,7 +56,7 @@ test("credit identities ignore case and anonymous submissions remain uncredited"
       ...base,
       id: "a",
       recommendedBy: null,
-      evidence: "https://github.com/webkubor/supercli/issues/12",
+      evidence: "https://github.com/supercli-site/supercli/issues/12",
     },
   ];
   assert.deepEqual(contributorCounts("recommendedBy", rows), [
@@ -88,7 +88,42 @@ test("community records reject forged sources, invalid credits and incomplete co
   const accepted = structuredClone(records);
   Object.assign(accepted[0], {
     recommendedBy: "contributor",
-    evidence: "https://github.com/webkubor/supercli/issues/12",
+    evidence: "https://github.com/supercli-site/supercli/issues/12",
   });
   assert.doesNotThrow(() => validateCommunity(accepted, catalog));
+});
+
+test("evidence must point at the current repository, not the pre-move one", () => {
+  // 仓库已迁到 supercli-site/supercli。旧仓的 issue 数字路径不重定向（直接 404），
+  // 一旦旧路径回流，推荐官评语的「查看原帖」就是死链，所以数据层要直接拒收。
+  for (const evidence of [
+    "https://github.com/webkubor/supercli/issues/12",
+    "https://github.com/webkubor/supercli/pull/4",
+  ]) {
+    const rows = structuredClone(records);
+    Object.assign(rows[0], { evidence, recommendedBy: "contributor" });
+    assert.throws(() => validateCommunity(rows, catalog), undefined, evidence);
+  }
+  // 旧仓的提交链接同样要拒收（推荐者留空，因为提交链接不带投稿）。
+  const legacyCommit = structuredClone(records);
+  Object.assign(legacyCommit[0], {
+    evidence: "https://github.com/webkubor/supercli/commit/" + "a".repeat(40),
+    recommendedBy: null,
+  });
+  assert.throws(() => validateCommunity(legacyCommit, catalog));
+  // 新仓的等价链接必须照常通过，避免把门禁写成误杀。
+  for (const evidence of [
+    "https://github.com/supercli-site/supercli/issues/12",
+    "https://github.com/supercli-site/supercli/pull/4",
+  ]) {
+    const rows = structuredClone(records);
+    Object.assign(rows[0], { evidence, recommendedBy: "contributor" });
+    assert.doesNotThrow(() => validateCommunity(rows, catalog), undefined, evidence);
+  }
+  const currentCommit = structuredClone(records);
+  Object.assign(currentCommit[0], {
+    evidence: "https://github.com/supercli-site/supercli/commit/" + "a".repeat(40),
+    recommendedBy: null,
+  });
+  assert.doesNotThrow(() => validateCommunity(currentCommit, catalog));
 });

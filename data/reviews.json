@@ -6,7 +6,7 @@
     "install": "curl -fsSL https://data.doyoutrade.cloud/releases/dyt-ashare/install.sh | sh",
     "reviewedAt": "2026-10-21T08:21:25Z",
     "reviewer": "webkubor",
-    "evidence": "https://github.com/webkubor/supercli/pull/4",
+    "evidence": "https://github.com/supercli-site/supercli/pull/4",
     "checks": [
       {
         "kind": "source",

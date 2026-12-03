@@ -3,7 +3,7 @@
 > Community-maintained CLI discovery and GitHub repository rankings. Static Vite + TypeScript site. Contributions are reviewed locally and merged manually.
 
 - Website: https://supercli.site/
-- Repository: https://github.com/webkubor/supercli
+- Repository: https://github.com/supercli-site/supercli
 - Agent instructions: ./AGENTS.md
 - Quick start and local commands: ./README.md
 - Contribution and review: ./CONTRIBUTING.md and ./docs/REVIEW.md

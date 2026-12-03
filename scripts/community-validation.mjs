@@ -4,7 +4,7 @@ export function validateCommunity(records, catalog) {
   assert(Array.isArray(records), "收录记录必须是数组");
   const keys = ["id", "addedAt", "curatedBy", "recommendedBy", "evidence"];
   const username = /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/;
-  const repository = "(?:webkubor/supercli|supercli-site/supercli)";
+  const repository = "supercli-site/supercli";
   const commit = new RegExp(
     `^https://github\\.com/${repository}/commit/[a-f0-9]{40}$`,
   );

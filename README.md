@@ -9,9 +9,9 @@
 
 <p align="center">
   <a href="https://supercli.site"><img src="https://img.shields.io/badge/site-supercli.site-002fa7?style=flat-square" alt="Website"></a>
-  <a href="https://github.com/webkubor/supercli/releases"><img src="https://img.shields.io/github/v/release/webkubor/supercli?style=flat-square&color=coral" alt="Release"></a>
-  <a href="https://github.com/webkubor/supercli/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/webkubor/supercli/deploy.yml?style=flat-square&label=deploy" alt="Deploy"></a>
-  <a href="https://github.com/webkubor/supercli"><img src="https://img.shields.io/github/stars/webkubor/supercli?style=flat-square&color=ffcb47" alt="Stars"></a>
+  <a href="https://github.com/supercli-site/supercli/releases"><img src="https://img.shields.io/github/v/release/supercli-site/supercli?style=flat-square&color=coral" alt="Release"></a>
+  <a href="https://github.com/supercli-site/supercli/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/supercli-site/supercli/deploy.yml?style=flat-square&label=deploy" alt="Deploy"></a>
+  <a href="https://github.com/supercli-site/supercli"><img src="https://img.shields.io/github/stars/supercli-site/supercli?style=flat-square&color=ffcb47" alt="Stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-002fa7?style=flat-square" alt="License"></a>
   <a href="README.en.md"><img src="https://img.shields.io/badge/lang-English-d4d4d4?style=flat-square" alt="English"></a>
 </p>
@@ -70,7 +70,7 @@ SuperCLI 的做法是**人工收录 + 公开依据**：
 
 **不用写代码** — 填一张表单：
 
-- [推荐一个 CLI](https://github.com/webkubor/supercli/issues/new?template=cli.yml) · [修正已有信息](https://github.com/webkubor/supercli/issues/new?template=correction.yml)
+- [推荐一个 CLI](https://github.com/supercli-site/supercli/issues/new?template=cli.yml) · [修正已有信息](https://github.com/supercli-site/supercli/issues/new?template=correction.yml)
 
 **熟悉 Git** — 提 PR：
 
@@ -88,7 +88,7 @@ SuperCLI 的做法是**人工收录 + 公开依据**：
 需要 Node 24+ 与 pnpm 12.4。
 
 ```sh
-git clone git@github.com:webkubor/supercli.git
+git clone git@github.com:supercli-site/supercli.git
 cd supercli
 pnpm install --frozen-lockfile
 pnpm dev
@@ -115,7 +115,7 @@ pnpm sync:usage                       # npm 近 30 天下载量
 - **品牌与设计规范**：[supercli.site/brand](https://supercli.site/brand) · [DESIGN.md](DESIGN.md) · [EXPERIENCE.md](EXPERIENCE.md)
 - **图标来源**：[docs/ICONS.md](docs/ICONS.md)
 - **配置与 FAQ**：[docs/CONFIGURATION.md](docs/CONFIGURATION.md) · [docs/FAQ.md](docs/FAQ.md) · [SECURITY.md](SECURITY.md)
-- **变更记录**：[CHANGELOG.md](CHANGELOG.md) · [Releases](https://github.com/webkubor/supercli/releases)
+- **变更记录**：[CHANGELOG.md](CHANGELOG.md) · [Releases](https://github.com/supercli-site/supercli/releases)
 
 商标与图标归各权利人，本站为独立社区项目，不代表任何厂商背书。MIT 许可仅覆盖本站原创代码。
 
@@ -123,6 +123,6 @@ pnpm sync:usage                       # npm 近 30 天下载量
 
 <p align="center">
   <a href="https://supercli.site"><strong>supercli.site</strong></a> ·
-  <a href="https://github.com/webkubor/supercli/issues/new?template=cli.yml"><strong>推荐一个工具</strong></a> ·
-  <a href="https://github.com/webkubor/supercli"><strong>Star</strong></a>
+  <a href="https://github.com/supercli-site/supercli/issues/new?template=cli.yml"><strong>推荐一个工具</strong></a> ·
+  <a href="https://github.com/supercli-site/supercli"><strong>Star</strong></a>
 </p>

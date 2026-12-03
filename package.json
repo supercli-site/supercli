@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Open-source CLI discovery and rankings, maintained through pull requests.",
   "license": "MIT",
-  "repository": "https://github.com/webkubor/supercli",
+  "repository": "https://github.com/supercli-site/supercli",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "check": "pnpm typecheck && node scripts/validate.mjs && pnpm test",
