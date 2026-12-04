@@ -8,6 +8,7 @@ import { setupScrollProgress } from "./scroll-progress";
 import {
   licenseBadgeName,
   methodologyText,
+  searchableFields,
   sizeBasisText,
   type ModelMethodology,
 } from "./model-text";
@@ -115,7 +116,10 @@ function render(): void {
     if (task !== "all" && taskLabel(model) !== task) return false;
     if (license !== "all" && model.license !== license) return false;
     if (!keyword) return true;
-    const haystack = `${model.name} ${model.creator} ${model.format} ${noteText(model)}`.toLowerCase();
+    // 检索字段与页面展示一致：英文页能按可见的英文任务/格式/体积依据搜索。
+    const haystack = searchableFields(model, language)
+      .join(" ")
+      .toLowerCase();
     return haystack.includes(keyword);
   });
   filtered.sort((a, b) =>

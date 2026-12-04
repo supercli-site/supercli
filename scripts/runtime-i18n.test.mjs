@@ -111,3 +111,39 @@ test("model page reads methodology and size basis by page language", () => {
   assert.match(licenseOptions, /option\.value = value;/, "选项值保持上游原值");
   assert.match(licenseOptions, /option\.textContent = licenseName\(value\);/, "选项文字按语言显示");
 });
+
+test("leaderboard search uses the same visible fields in both languages", async () => {
+  // 2026-12-04 实测：/en/models 任务列写着 Speech recognition 的有 6 个，
+  // 但搜这个词返回 No models match —— haystack 漏了任务字段。
+  const { searchableFields } = await import("../src/model-text.ts");
+  const snapshot = JSON.parse(read("data/edge-models.json"));
+  const match = (lang, query) =>
+    snapshot.models.filter((model) =>
+      searchableFields(model, lang)
+        .join(" ")
+        .toLowerCase()
+        .includes(query.toLowerCase()),
+    ).length;
+
+  // 任务词：两种语言各按页面上看到的词搜索
+  const enSpeech = match("en", "speech recognition");
+  const zhSpeech = match("zh", "语音识别");
+  assert.equal(enSpeech, 6, "英文搜 speech recognition 应命中 6 条");
+  assert.equal(zhSpeech, 6, "中文搜 语音识别 应命中 6 条");
+  assert.equal(match("en", "text-to-speech"), 3);
+  assert.equal(match("en", "vision-language"), 2);
+  // 负对照：旧的字段集只有 name/creator/format/note，确实搜不到这些任务词
+  const oldHaystack = (model, lang) =>
+    `${model.name} ${model.creator} ${lang === "en" ? model.format_en : model.format} ${lang === "en" ? model.note_en : model.note}`
+      .toLowerCase();
+  assert.equal(
+    snapshot.models.filter((m) => oldHaystack(m, "en").includes("speech recognition")).length,
+    0,
+    "负对照：旧字段集下英文任务词应搜不到",
+  );
+  // 格式与体积依据也在可见字段内，英文页按英文依据词可命中
+  assert.ok(match("en", "gguf") >= 4, "英文搜 GGUF 至少 4 条");
+  assert.ok(match("en", "params_shard") >= 1, "英文搜体积依据 params_shard 至少 1 条");
+  // 语言不串味：英文页搜中文任务词应为空
+  assert.equal(match("en", "语音识别"), 0);
+});

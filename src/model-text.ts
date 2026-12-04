@@ -34,3 +34,31 @@ export function licenseBadgeName(
   if (language !== "en" || license !== UNLABELED_LICENSE) return license;
   return translateUnlabeled(UNLABELED_LICENSE);
 }
+/** 搜索索引的字段集：页面可见的任务、格式、体积依据都要能被搜到。 */
+export interface SearchableModel {
+  readonly name: string;
+  readonly creator: string;
+  readonly format: string;
+  readonly format_en: string;
+  readonly task: string;
+  readonly task_en: string;
+  readonly size_basis: string;
+  readonly size_basis_en: string;
+  readonly note: string;
+  readonly note_en: string;
+}
+/** 按页面语言选出参与检索的字段；英文页用英文任务词，中文页用中文任务词。 */
+export function searchableFields(
+  model: SearchableModel,
+  language: Language,
+): readonly string[] {
+  const en = language === "en";
+  return [
+    model.name,
+    model.creator,
+    en ? model.format_en : model.format,
+    en ? model.task_en : model.task,
+    en ? model.size_basis_en : model.size_basis,
+    en ? model.note_en : model.note,
+  ];
+}
