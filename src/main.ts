@@ -122,7 +122,7 @@ function render(resetPage = true): void {
   more.hidden = remaining <= 0;
   more.innerHTML =
     remaining > 0
-      ? msg`<button class="button load-more" id="load-more">再看 ${String(Math.min(remaining, PAGE_SIZE))} 个<span class="load-more-count">还有 ${String(remaining)} 个</span></button>`
+      ? msg`<button class="button load-more" id="load-more">${countLabel(Math.min(remaining, PAGE_SIZE), "loadMore")}<span class="load-more-count">${countLabel(remaining, "remaining")}</span></button>`
       : "";
   document.querySelector("#result-count")!.textContent = countLabel(
     items.length,

@@ -29,4 +29,6 @@ pnpm dev                    # 本地预览 http://127.0.0.1:5179/models
 
 ## 数据更新
 
-更新榜单时修改 `data/edge-models.json`，并同步更新 `snapshot_date` 与每条记录的 `downloads`（从 Hugging Face 仓库 API 实测）。新增模型必须带真实 `source` 链接与体积口径说明，缺来源或缺口径会被门禁拦下。
+更新榜单时修改 `data/edge-models.json`，并同步更新 `snapshot_date` 与每条记录的 `downloads`（从 Hugging Face 仓库 API 实测）。新增模型必须带真实 `source` 链接与体积口径说明（`size_basis` 中文、`size_basis_en` 英文），缺来源、缺口径或英文字段含中文会被门禁拦下。
+
+口径说明（`methodology` 下各项）是 `{ zh, en }` 两栏，页面按语言取值；回归测试在 `scripts/runtime-i18n.test.mjs`，直接断言英文页实际输出的文字，不依赖扫静态 HTML（口径说明、体积依据、许可徽章与筛选选项都是脚本运行后才渲染，静态扫描覆盖不到）。许可值保持上游仓库 tag 原样，仅「未标注」在英文页显示为 `Unmarked`。

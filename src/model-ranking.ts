@@ -5,6 +5,12 @@ import { setupLanguage, language, t } from "./i18n";
 import { setupTheme } from "./theme";
 import { escapeHtml as escape } from "./escape";
 import { setupScrollProgress } from "./scroll-progress";
+import {
+  licenseBadgeName,
+  methodologyText,
+  sizeBasisText,
+  type ModelMethodology,
+} from "./model-text";
 import { createIcons, GitFork, ArrowUpRight, Search } from "lucide";
 import snapshot from "../data/edge-models.json" with { type: "json" };
 
@@ -20,6 +26,7 @@ interface EdgeModel {
   license: string;
   deploy_mb: number;
   size_basis: string;
+  size_basis_en: string;
   downloads: number;
   languages: string[];
   source: string;
@@ -30,7 +37,7 @@ type SortKey = "size" | "downloads";
 
 const data = snapshot as {
   snapshot_date: string;
-  methodology: Record<string, string>;
+  methodology: ModelMethodology & Record<string, { zh: string; en: string }>;
   models: EdgeModel[];
 };
 const models = data.models;
@@ -66,10 +73,17 @@ function formatLabel(model: EdgeModel): string {
 function noteText(model: EdgeModel): string {
   return language === "en" ? model.note_en : model.note;
 }
-function licenseBadge(licenseName: string): string {
-  const commercial = /^(mit|apache-2\.0)$/i.test(licenseName);
+function sizeBasis(model: EdgeModel): string {
+  return sizeBasisText(model, language);
+}
+/** 许可值是上游仓库 tag 的原样记录；只有「未标注」这一展示用词需要翻译。 */
+function licenseName(name: string): string {
+  return licenseBadgeName(name, language, t);
+}
+function licenseBadge(name: string): string {
+  const commercial = /^(mit|apache-2\.0)$/i.test(name);
   const cls = commercial ? "model-badge" : "model-badge model-badge-warn";
-  return `<span class="${cls}">${escape(licenseName)}</span>`;
+  return `<span class="${cls}">${escape(licenseName(name))}</span>`;
 }
 function rowMarkup(model: EdgeModel, rank: number): string {
   const languages = model.languages.length
@@ -88,7 +102,7 @@ function rowMarkup(model: EdgeModel, rank: number): string {
     </th>
     <td class="model-task">${escape(taskLabel(model))}</td>
     <td class="model-format">${escape(formatLabel(model))}</td>
-    <td class="model-size"><strong>${fmtSize(model.deploy_mb)}</strong><span class="model-size-basis">${escape(model.size_basis)}</span></td>
+    <td class="model-size"><strong>${fmtSize(model.deploy_mb)}</strong><span class="model-size-basis">${escape(sizeBasis(model))}</span></td>
     <td class="model-downloads">${fmtDownloads(model.downloads)}</td>
     <td class="model-lang">${languages}</td>
     <td class="model-license">${licenseBadge(model.license)}</td>
@@ -117,7 +131,7 @@ function render(): void {
   document.querySelector("#models-leader-content")!.innerHTML =
     `<div class="models-leader-heading"><span class="model-logo model-logo-fallback" aria-hidden="true">${escape(leader.name.slice(0, 1))}</span><div><h2>${escape(leader.name)}</h2><p>${escape(leader.creator)}</p></div></div>
     <div class="models-leader-score"><strong>${fmtSize(leader.deploy_mb)}</strong><span>${sort === "size" ? t("最小可部署体积") : t("最高下载量")}</span></div>
-    <div class="models-leader-footer"><span>${t("任务")} <strong>${escape(taskLabel(leader))}</strong></span><span>${t("许可")} <strong>${escape(leader.license)}</strong></span></div>`;
+    <div class="models-leader-footer"><span>${t("任务")} <strong>${escape(taskLabel(leader))}</strong></span><span>${t("许可")} <strong>${escape(licenseName(leader.license))}</strong></span></div>`;
   root.innerHTML = `<div class="model-table-scroll"><table class="model-table">
     <caption class="sr-only">${t("开源端侧小模型排行")} · ${escape(data.snapshot_date)}</caption>
     <thead><tr>
@@ -146,7 +160,8 @@ function fillOptions(): void {
   for (const value of licenses) {
     const option = document.createElement("option");
     option.value = value;
-    option.textContent = value;
+    // 选项值保持上游原值（筛选要按原值匹配），选项文字按页面语言展示。
+    option.textContent = licenseName(value);
     licenseFilter.append(option);
   }
 }
@@ -173,14 +188,11 @@ cnOnly.addEventListener("change", () => {
 document.querySelector("#models-total")!.textContent = String(models.length);
 document.querySelector("#models-date")!.textContent = data.snapshot_date;
 const methodology = document.querySelector<HTMLElement>("#models-methodology");
-if (methodology) {
-  const key = language === "en" ? "scope" : "scope";
-  methodology.textContent = data.methodology[key];
-}
+if (methodology) methodology.textContent = methodologyText(data.methodology, "scope", language);
 const sizeBasisEl = document.querySelector<HTMLElement>("#models-size-basis");
-if (sizeBasisEl) sizeBasisEl.textContent = data.methodology.size_basis;
+if (sizeBasisEl) sizeBasisEl.textContent = methodologyText(data.methodology, "size_basis", language);
 const licenseEl = document.querySelector<HTMLElement>("#models-license-note");
-if (licenseEl) licenseEl.textContent = data.methodology.license_note;
+if (licenseEl) licenseEl.textContent = methodologyText(data.methodology, "license_note", language);
 fillOptions();
 render();
 setupTheme();

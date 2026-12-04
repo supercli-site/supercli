@@ -58,7 +58,17 @@ export function validateEdgeModels(snapshot) {
       model.deploy_mb > 0 && Number.isFinite(model.deploy_mb),
       `${model.id} 体积不合法`,
     );
+    // 英文页直接输出该字段；含中文等于把未翻译文案发布到 /en/models。
+    assert(
+      !/[\u3400-\u9fff]/.test(model.size_basis_en),
+      `${model.id} 的 size_basis_en 含中文`,
+    );
   }
+  for (const key of Object.keys(snapshot.methodology))
+    assert(
+      !/[\u3400-\u9fff]/.test(snapshot.methodology[key].en),
+      `methodology.${key} 的英文版含中文`,
+    );
 }
 export function validateMetrics(snapshot, catalog) {
   assert(metricsSchema(snapshot), JSON.stringify(metricsSchema.errors));

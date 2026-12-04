@@ -4,6 +4,17 @@
   "type": "object",
   "additionalProperties": false,
   "required": ["snapshot_date", "methodology", "models"],
+  "definitions": {
+    "bilingual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zh", "en"],
+      "properties": {
+        "zh": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
   "properties": {
     "snapshot_date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "methodology": {
@@ -11,11 +22,11 @@
       "additionalProperties": false,
       "required": ["scope", "size_basis", "download_basis", "ranking", "license_note"],
       "properties": {
-        "scope": { "type": "string", "minLength": 1 },
-        "size_basis": { "type": "string", "minLength": 1 },
-        "download_basis": { "type": "string", "minLength": 1 },
-        "ranking": { "type": "string", "minLength": 1 },
-        "license_note": { "type": "string", "minLength": 1 }
+        "scope": { "$ref": "#/definitions/bilingual" },
+        "size_basis": { "$ref": "#/definitions/bilingual" },
+        "download_basis": { "$ref": "#/definitions/bilingual" },
+        "ranking": { "$ref": "#/definitions/bilingual" },
+        "license_note": { "$ref": "#/definitions/bilingual" }
       }
     },
     "models": {
@@ -27,7 +38,7 @@
         "required": [
           "id", "name", "creator", "task", "task_en", "params",
           "format", "format_en", "license", "deploy_mb", "size_basis",
-          "downloads", "languages", "source", "note", "note_en"
+          "size_basis_en", "downloads", "languages", "source", "note", "note_en"
         ],
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
@@ -41,6 +52,7 @@
           "license": { "type": "string", "minLength": 1 },
           "deploy_mb": { "type": "number", "exclusiveMinimum": 0 },
           "size_basis": { "type": "string", "minLength": 1 },
+          "size_basis_en": { "type": "string", "minLength": 1 },
           "downloads": { "type": "integer", "minimum": 0 },
           "languages": {
             "type": "array",

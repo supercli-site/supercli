@@ -3,7 +3,7 @@
  * 路由：/、/en/
  * 数据来源：data/catalog.json 与 data/metrics.json，与目录使用同一套查询逻辑。
  */
-import { language, t, msg } from "./i18n";
+import { language, t, msg, countLabel } from "./i18n";
 import { formatStars } from "./tool-metrics";
 import { apiEntryFor, queryEntries, catalog, stats, type Entry } from "./catalog";
 import { escapeHtml as escape } from "./escape";
@@ -78,9 +78,10 @@ export function setupConsole(): void {
     const items = matches(query);
     if (query) {
       const total = queryEntries(query, "", "", "stars").length;
-      count!.textContent = msg`${String(total)} 个匹配`;
+      count!.textContent = countLabel(total, "matches");
     } else {
-      count!.textContent = msg`${String(items.length)} 个推荐`;
+      // 空搜索的推荐位沿用上线文案：中文「N 个推荐」、英文「N featured」，直接输出不走 msg。
+      count!.textContent = countLabel(items.length, "featured");
     }
     if (!items.length) {
       results!.innerHTML = `<p class="console-empty">${escape(t("没有匹配的工具，试试工具名或厂商。"))}</p>`;
