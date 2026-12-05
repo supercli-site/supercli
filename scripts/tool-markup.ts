@@ -13,6 +13,7 @@ import { translate, type Language } from "../src/translations.ts";
 import { apiEntryFor } from "../src/api-entry.ts";
 import { pricingTableMarkup } from "../src/pricing-markup.ts";
 import { guides, guideText } from "./guide-content.ts";
+import { catalog } from "../src/catalog-source.ts";
 const descriptions: Readonly<Record<string, string>> = english;
 const categoryNames: Readonly<Record<string, string>> = categories;
 const repositories: Readonly<
@@ -49,6 +50,34 @@ function evidence(item: ReviewSubject, language: Language): string {
   if (!review)
     return `<p>${copy(language, "专项核验范围待补充；收录不表示通过安全认证或独立安装实测。", "Review scope is pending. Inclusion is not security certification or proof of independent installation testing.")}</p>`;
   return `<p>${copy(language, "核验记录日期", "Review record date")}: <time datetime="${escape(review.reviewedAt)}">${escape(review.reviewedAt.slice(0, 10))}</time> · <a href="${escape(review.evidence)}">${copy(language, "查看核验依据", "Review evidence")}</a></p><ul>${review.checks.map((check) => `<li><a href="${escape(check.reference)}">${escape(translate(check.note, language))}</a> (${escape(check.method)})</li>`).join("")}</ul><p>${copy(language, "文档核对与独立安装实测是不同的核验方式，以上记录仅代表注明的范围。", "Documentation checks and independent installation tests are different review methods; this record covers only the scope stated above.")}</p>`;
+}
+/** 工具详情页底部的横向导航：同分类的环形邻接，每页链前后各三个邻居。 */
+function siblingTools(item: ReviewSubject, language: Language): string {
+  const same = catalog.filter((row) => row.category === item.category);
+  if (same.length < 2) return "";
+  const index = same.findIndex((row) => row.id === item.id);
+  if (index < 0) return "";
+  // 环形取邻而不是「最热六个」：按热度选会让分类里靠后的条目永远拿不到横向入链。
+  const reach = Math.min(3, same.length - 1);
+  const picked: Array<(typeof same)[number]> = [];
+  for (let step = 1; step <= reach; step += 1) {
+    for (const offset of [step, -step]) {
+      const row = same[(index + offset + same.length) % same.length];
+      if (row.id !== item.id && !picked.some((known) => known.id === row.id))
+        picked.push(row);
+    }
+  }
+  picked.sort((left, right) => same.indexOf(left) - same.indexOf(right));
+  const all = path(
+    `/?category=${encodeURIComponent(item.category)}#directory`,
+    language,
+  );
+  return `<section class="guide-related tool-siblings"><h2>${copy(language, "同类工具", "More in this category")}</h2><div>${picked
+    .map(
+      (row) =>
+        `<a class="sibling-chip" href="${path(`/tools/${row.id}/`, language)}">${escape(translate(row.name, language))}</a>`,
+    )
+    .join("")}<a class="sibling-chip sibling-all" href="${all}">${copy(language, `全部 ${same.length} 个 →`, `All ${same.length} →`)}</a></div></section>`;
 }
 function relatedGuides(item: ReviewSubject, language: Language): string {
   const related = guides.filter((guide) =>
@@ -210,7 +239,7 @@ export function toolMarkup(item: ReviewSubject, language: Language): string {
     </aside>
     <div class="tool-main">
   <section class="guide-section tool-install"><h2>${copy(language, item.category === "api" ? "接入方式" : "安装方式", item.category === "api" ? "Getting started" : "Installation")}</h2>${item.category === "api" ? apiMarkup(item, language) : terminalMarkup(item, language)}${item.category === "api" ? "" : `<p class="tool-install-note">${copy(language, "安装前请阅读上方官方文档，确认系统、运行环境、账号与费用前提。目录收录不代表已在你的环境中验证安装。", "Read the official documentation above and check system, runtime, account, and cost requirements before installing. Catalog inclusion does not mean installation has been verified in your environment.")}</p>`}</section>${faqMarkup(item, language)}
-  <section class="guide-checklist tool-evidence"><h2>${copy(language, "收录与核验范围", "Inclusion and review scope")}</h2>${inclusionMarkup(item, language)}${evidence(item, language)}<a class="text-button" href="${path("/standards", language)}">${copy(language, "了解收录与核验标准", "Read our inclusion standards")} →</a></section>${relatedGuides(item, language)}
+  <section class="guide-checklist tool-evidence"><h2>${copy(language, "收录与核验范围", "Inclusion and review scope")}</h2>${inclusionMarkup(item, language)}${evidence(item, language)}<a class="text-button" href="${path("/standards", language)}">${copy(language, "了解收录与核验标准", "Read our inclusion standards")} →</a></section>${siblingTools(item, language)}${relatedGuides(item, language)}
   <div class="guide-actions"><a class="button" href="${path(`/?tool=${encodeURIComponent(item.id)}#directory`, language)}">${copy(language, "查看交互详情与指标", "Open interactive details and metrics")} →</a><a class="button" href="${escape(share.href)}" target="_blank" rel="noopener noreferrer">${copy(language, "分享到 X", "Share on X")}</a><a class="button" href="${directory}">${copy(language, "探索全部工具", "Explore all tools")}</a></div>
     </div>
   </div>`;

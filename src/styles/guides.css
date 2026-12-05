@@ -475,6 +475,30 @@
 .guide-related a {
   white-space: normal;
 }
+/* 工具页的同类导航：同分类环形邻居。chip 比大按钮更适合多条并列。 */
+.tool-siblings > div {
+  gap: 10px;
+}
+.sibling-chip {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.sibling-chip:hover {
+  border-color: var(--accent);
+  background: var(--brand-tint);
+  color: var(--accent);
+}
+.sibling-all {
+  color: var(--muted);
+}
 @media (max-width: 640px) {
   .guide-intro {
     padding-top: 32px;

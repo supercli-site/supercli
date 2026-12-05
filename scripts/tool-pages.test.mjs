@@ -134,6 +134,61 @@ test("tool pages link back to relevant guides and preserve current review eviden
   assert.doesNotMatch(changed, /supercli\/pull\/4/);
 });
 
+test("tool pages link to same-category neighbors without leaving the ring or linking themselves", () => {
+  const inbound = new Set();
+  for (const item of catalog) {
+    const same = catalog.filter((row) => row.category === item.category);
+    if (same.length < 2) continue;
+    const reach = Math.min(3, same.length - 1);
+    for (const language of ["zh", "en"]) {
+      const prefix = language === "en" ? "/en" : "";
+      const html = localizedPage(template, `/tools/${item.id}/`, language);
+      assert(
+        html.includes('class="guide-related tool-siblings"'),
+        `${item.id} ${language} siblings section`,
+      );
+      const chips = [
+        ...html.matchAll(
+          /<a class="sibling-chip(?: sibling-all)?" href="([^"]+)"/g,
+        ),
+      ].map((match) => match[1]);
+      const toolChips = chips.filter((href) => href.includes("/tools/"));
+      assert.equal(
+        toolChips.length,
+        Math.min(reach * 2, same.length - 1),
+        `${item.id} ${language} chip count`,
+      );
+      assert(!toolChips.includes(`${prefix}/tools/${item.id}/`), "no self link");
+      for (const href of toolChips) {
+        assert(href.startsWith(`${prefix}/tools/`), `${href} carries prefix`);
+        const id = href.slice(href.lastIndexOf("/tools/") + 7).slice(0, -1);
+        const row = catalog.find((entry) => entry.id === id);
+        assert(row, href);
+        assert.equal(row.category, item.category, `${item.id} -> ${id}`);
+        const distance = Math.min(
+          (same.indexOf(row) - same.indexOf(item) + same.length) % same.length,
+          (same.indexOf(item) - same.indexOf(row) + same.length) % same.length,
+        );
+        assert(distance <= 3, `${item.id} -> ${id} stays within three steps`);
+        if (language === "zh") inbound.add(id);
+      }
+      assert(
+        chips.includes(
+          `${prefix}/?category=${encodeURIComponent(item.category)}#directory`,
+        ),
+        `${item.id} ${language} category link`,
+      );
+    }
+  }
+  // 环形邻接的用意：每个有同类的工具都至少从同分类的某一页拿到一条横向入链。
+  const orphaned = catalog.filter(
+    (row) =>
+      catalog.filter((entry) => entry.category === row.category).length > 1 &&
+      !inbound.has(row.id),
+  );
+  assert.deepEqual(orphaned.map((row) => row.id), []);
+});
+
 test("FAQ entries are shared by visible markup and structured data and stay sourced", () => {
   const wrangler = catalog.find((item) => item.id === "wrangler");
   const metric = metrics.repositories.wrangler;
