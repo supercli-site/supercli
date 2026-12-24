@@ -41,9 +41,9 @@ jobs:
           else
             echo "Skip superseded revision $GITHUB_SHA"
           fi
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy to Cloudflare Workers
         if: steps.revision.outputs.current == 'true'
-        run: pnpm exec wrangler pages deploy dist --project-name supercli --branch main --commit-hash "$GITHUB_SHA"
+        run: pnpm exec cf deploy --message "$GITHUB_SHA"
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: "916ebb1b9f240bf4c8826021dd161692"

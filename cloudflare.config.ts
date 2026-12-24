@@ -1,4 +1,4 @@
-/** Workers 静态托管配置（试迁）；域名切换前不写 domains，线上仍由 Pages 提供。 */
+/** 官网的 Workers 静态托管配置；构建产物目录见 wrangler.config.ts。 */
 import { defineConfig } from "cf/config";
 
 export default defineConfig({
@@ -6,6 +6,7 @@ export default defineConfig({
     name: "supercli",
     compatibilityDate: "2026-10-20",
     workersDev: false,
+    domains: ["supercli.site"],
     assets: { notFoundHandling: "404-page" },
   },
 });
