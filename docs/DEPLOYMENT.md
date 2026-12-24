@@ -30,3 +30,15 @@ main 已启用保护：至少一位审核者批准、CODEOWNERS 审核、后续�
 ## 凭据
 
 主凭据保持原有策略。域名初始化采用 kyvault 保存的独立短期账号 Token，包含本账号 Zone 管理所需权限，2026-10-21 自动到期；令牌值不进入 Git、日志或发布环境。后续如需改域名，按 kyvault 和 Cloudflare 权限真源重新取得授权。
+
+## 迁往 Workers 静态托管（试迁，未上线）
+
+线上仍由 Pages 提供，CI 不变。`cloudflare.config.ts` 与 `wrangler.config.ts` 供 `cf` 使用，本地验证：
+
+```sh
+pnpm build
+pnpm exec cf build
+pnpm exec cf deploy --dry-run --prebuilt
+```
+
+与 Pages 的已知差异：带 `.html` 或缺尾斜杠的地址跳转状态码由 308 变为 307，目标不变。正式切换还需改 CI 部署命令和令牌权限（增加 Workers 编辑权限），再把 supercli.site 从 Pages 换绑到 Worker；`supercli.pages.dev` 不会跟着迁移。

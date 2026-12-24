@@ -12,3 +12,5 @@ log/
 
 # Generated machine-local hooks
 .githooks/
+
+.cloudflare/
