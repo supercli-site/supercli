@@ -1,13 +1,13 @@
 {
-  "fetchedAt": "2026-10-20T13:19:55.604Z",
+  "fetchedAt": "2026-12-27T02:04:06.113Z",
   "source": "npm downloads API",
   "packages": {
     "wrangler": {
       "package": "wrangler",
       "repo": "cloudflare/workers-sdk",
-      "downloads": 106478817,
-      "start": "2026-09-19",
-      "end": "2026-10-18"
+      "downloads": 234024153,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
     },
     "tccli": null,
     "aliyun": null,
@@ -16,45 +16,45 @@
     "vercel": {
       "package": "vercel",
       "repo": "vercel/vercel",
-      "downloads": 18613530,
-      "start": "2026-09-19",
-      "end": "2026-10-18"
+      "downloads": 26172695,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
     },
     "supabase": null,
     "firebase": {
       "package": "firebase-tools",
       "repo": "firebase/firebase-tools",
-      "downloads": 13473266,
-      "start": "2026-09-19",
-      "end": "2026-10-18"
+      "downloads": 23822180,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
     },
     "codex": {
       "package": "@openai/codex",
       "repo": "openai/codex",
-      "downloads": 91545359,
-      "start": "2026-09-19",
-      "end": "2026-10-18"
+      "downloads": 126890327,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
     },
     "claude": {
       "package": "@anthropic-ai/claude-code",
       "repo": "anthropics/claude-code",
-      "downloads": 49122517,
-      "start": "2026-09-19",
-      "end": "2026-10-18"
+      "downloads": 57839436,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
     },
     "gemini": {
       "package": "@google/gemini-cli",
       "repo": "google-gemini/gemini-cli",
-      "downloads": 1602990,
-      "start": "2026-09-19",
-      "end": "2026-10-18"
+      "downloads": 2474471,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
     },
     "opencode": {
       "package": "opencode-ai",
       "repo": "anomalyco/opencode",
-      "downloads": 11639646,
-      "start": "2026-09-19",
-      "end": "2026-10-18"
+      "downloads": 15054841,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
     },
     "aider": null,
     "gh": null,
@@ -74,53 +74,53 @@
     "pnpm": {
       "package": "pnpm",
       "repo": "pnpm/pnpm",
-      "downloads": 849798668,
-      "start": "2026-09-19",
-      "end": "2026-10-18"
+      "downloads": 1602581498,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
     },
     "cf": {
       "package": "cf",
       "repo": "cloudflare/cf",
-      "downloads": 708519,
-      "start": "2026-09-19",
-      "end": "2026-10-18"
+      "downloads": 7594079,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
     },
     "cloudflared": null,
     "dsh": {
       "package": "@deepseek-ai/dsh",
       "repo": "deepseek-ai/deepseek-harness",
-      "downloads": 1729399,
-      "start": "2026-09-19",
-      "end": "2026-10-18"
+      "downloads": 3246283,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
     },
     "grok": {
       "package": "@xai-official/grok",
       "repo": "xai-org/grok-build",
-      "downloads": 269930,
-      "start": "2026-09-19",
-      "end": "2026-10-18"
+      "downloads": 403011,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
     },
     "mmx": {
       "package": "mmx-cli",
       "repo": "MiniMax-AI/cli",
-      "downloads": 16273,
-      "start": "2026-09-19",
-      "end": "2026-10-18"
+      "downloads": 15402,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
     },
     "hermes": null,
     "lark": {
       "package": "@larksuite/cli",
       "repo": "larksuite/cli",
-      "downloads": 463583,
-      "start": "2026-09-19",
-      "end": "2026-10-18"
+      "downloads": 1390605,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
     },
     "museav": {
       "package": "museav-cli",
       "repo": "webkubor/museav-cli",
-      "downloads": 1313,
-      "start": "2026-09-19",
-      "end": "2026-10-18"
+      "downloads": 1906,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
     },
     "kyvault": null,
     "ego": null,
@@ -131,9 +131,9 @@
     "playwright": {
       "package": "@playwright/test",
       "repo": "microsoft/playwright",
-      "downloads": 293935238,
-      "start": "2026-09-19",
-      "end": "2026-10-18"
+      "downloads": 594106604,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
     },
     "frida": null,
     "git-filter-repo": null,
@@ -145,9 +145,9 @@
     "mimo": {
       "package": "@mimo-ai/cli",
       "repo": null,
-      "downloads": 13121,
-      "start": "2026-09-19",
-      "end": "2026-10-18"
+      "downloads": 8804,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
     },
     "glab": null,
     "apktool": null,
@@ -189,7 +189,13 @@
     "wget": null,
     "locateme": null,
     "dyt-ashare-cli": null,
-    "facet": null,
+    "facet": {
+      "package": "@webkubor/facet",
+      "repo": "webkubor/facet",
+      "downloads": 51,
+      "start": "2026-11-26",
+      "end": "2026-12-25"
+    },
     "reel-kit": null,
     "claude-usage-statusline": null,
     "gemini-api": null,
