@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.2
+
+### 工具详情页：中英文标题不再重复
+
+- **双语标题此前完全相同**：100 个工具的 `/tools/<id>/` 与 `/en/tools/<id>/` 共用同一句 `<title>名称 — SuperCLI</title>`，标题里只有工具名和站名，没有分类或页面内容线索。
+- **按语言区分并补上分类**：中文改为 `名称 — 分类 CLI：官方文档与收录核验 | SuperCLI`，英文改为 `Name — Category CLI: docs and review scope | SuperCLI`；6 个纯 API 条目不加「CLI」，避免把 API 服务写成可安装的命令行工具。
+- **范围**：只动 `<title>`、`og:title`、`twitter:title` 与 WebPage 结构化数据的 name，`<h1>`、正文、canonical、hreflang、描述均不变；构建后 208 个静态页标题零重复。
+
 ## 0.7.1
 
 ### 工具详情页：同类工具导航（Internal links）

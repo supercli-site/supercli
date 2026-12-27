@@ -85,8 +85,14 @@ test("static pages have reciprocal language links, self canonicals, and crawlabl
           html,
           lang === "en" ? /Develop and deploy Workers/ : /在终端开发和部署/,
         );
+      // 工具页标题按语言区分，并带上分类与页面内容线索，双语页不再共用同一句标题。
       if (path.includes("/tools/"))
-        assert.match(html, /<title>Wrangler — SuperCLI<\/title>/);
+        assert.match(
+          html,
+          lang === "en"
+            ? /<title>Wrangler — Cloud platforms CLI: docs and review scope \| SuperCLI<\/title>/
+            : /<title>Wrangler — 云平台 CLI：官方文档与收录核验 \| SuperCLI<\/title>/,
+        );
     }
   assert.equal((sitemap().match(/<loc>/g) ?? []).length, pagePaths.length * 2);
   assert.doesNotMatch(sitemap(), /<loc>[^<]*\?/);

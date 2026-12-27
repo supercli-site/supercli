@@ -9,6 +9,7 @@ import { translate, type Language } from "../src/translations.ts";
 import { escapeHtml as escape } from "../src/escape.ts";
 import { staticCardMarkup } from "../src/static-card.ts";
 import categories from "../data/categories.json" with { type: "json" };
+const categoryNames: Readonly<Record<string, string>> = categories;
 const origin = "https://supercli.site";
 const descriptions: Readonly<Record<string, string>> = english;
 const repositories: Readonly<
@@ -162,10 +163,24 @@ function structuredData(
     },
   };
 }
+/**
+ * 工具页标题带上分类与页面实际包含的内容线索。
+ *
+ * 此前中英文工具页共用同一句 `<title>名称 — SuperCLI</title>`，100 个工具页
+ * 成对重复，且标题里没有分类词；现按语言给出不同措辞，API 服务不加「CLI」。
+ */
+function toolTitle(item: (typeof catalog)[number], language: Language): string {
+  const name = translate(item.name, language);
+  const category = translate(categoryNames[item.category], language);
+  const kind = item.category === "api" ? "" : " CLI";
+  return language === "en"
+    ? `${name} — ${category}${kind}: docs and review scope | SuperCLI`
+    : `${name} — ${category}${kind}：官方文档与收录核验 | SuperCLI`;
+}
 function metadata(html: string, path: string, language: Language): string {
   const item = catalog.find((row) => path === `/tools/${row.id}/`);
   const title = item
-    ? `${translate(item.name, language)} — SuperCLI`
+    ? toolTitle(item, language)
     : (html.match(/<title>(.*?)<\/title>/s)?.[1] ?? "SuperCLI");
   const description = item
     ? toolDescription(item, language)
