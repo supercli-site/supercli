@@ -7,6 +7,7 @@ import metrics from "../data/metrics.json" with { type: "json" };
 import type { CommunityRecord } from "../src/community.ts";
 import { escapeHtml as escape } from "../src/escape.ts";
 import { reviewFor, type ReviewSubject } from "../src/review-data.ts";
+import { snapshotDay, staleDay } from "../src/metrics-snapshot.ts";
 import { guideIconMarkup } from "../src/tool-icon.ts";
 import { commandMarkup } from "../src/command-markup.ts";
 import { translate, type Language } from "../src/translations.ts";
@@ -171,8 +172,8 @@ export function faqs(
   const ranking = metric
     ? copy(
         language,
-        `按 GitHub 仓库 ${metric.repo} 的 Stars（${Intl.NumberFormat("zh-CN").format(metric.stars)}）排序，指标快照时间 ${metrics.fetchedAt.slice(0, 10)}。Stars 代表仓库关注度，不代表安装量或使用人数。`,
-        `Ranked by GitHub stars for ${metric.repo} (${Intl.NumberFormat("en-US").format(metric.stars)}); metrics snapshot taken ${metrics.fetchedAt.slice(0, 10)}. Stars measure repository attention, not installs or usage.`,
+        `按 GitHub 仓库 ${metric.repo} 的 Stars（${Intl.NumberFormat("zh-CN").format(metric.stars)}）排序，指标快照时间 ${snapshotDay(item.id)}。Stars 代表仓库关注度，不代表安装量或使用人数。`,
+        `Ranked by GitHub stars for ${metric.repo} (${Intl.NumberFormat("en-US").format(metric.stars)}); metrics snapshot taken ${snapshotDay(item.id)}. Stars measure repository attention, not installs or usage.`,
       )
     : copy(
         language,
@@ -233,7 +234,7 @@ export function toolMarkup(item: ReviewSubject, language: Language): string {
   <div class="tool-layout">
     <aside class="tool-aside">
       <div class="tool-aside-head"><div class="tool-aside-icon">${guideIconMarkup(item)}</div><p class="eyebrow">${escape(translate(item.vendor, language))} / ${category}</p><h1>${escape(translate(item.name, language))}</h1><p class="intro">${escape(language === "en" ? descriptions[item.id] : item.description)}</p><div class="guide-tags"><span class="guide-tag">${copy(language, item.maintainerType === "vendor" ? "厂商官方" : "社区项目", item.maintainerType === "vendor" ? "Vendor maintained" : "Community maintained")}</span><span class="guide-tag">${escape(category)}</span>${metric ? `<span class="guide-tag guide-tag-metric">${escape(compact(metric.stars))} GitHub Stars</span>` : ""}</div></div>
-      <dl class="tool-facts"><div><dt>${copy(language, "分类", "Category")}</dt><dd>${category}</dd></div><div><dt>${copy(language, "维护来源", "Maintenance source")}</dt><dd>${copy(language, item.maintainerType === "vendor" ? "厂商官方" : "社区项目", item.maintainerType === "vendor" ? "Vendor maintained" : "Community maintained")}</dd></div>${metric ? `<div><dt>${copy(language, "GitHub Stars", "GitHub stars")}</dt><dd>${escape(compact(metric.stars))} · ${copy(language, `快照 ${metrics.fetchedAt.slice(0, 10)}`, `snapshot ${metrics.fetchedAt.slice(0, 10)}`)}</dd></div>` : ""}</dl>
+      <dl class="tool-facts"><div><dt>${copy(language, "分类", "Category")}</dt><dd>${category}</dd></div><div><dt>${copy(language, "维护来源", "Maintenance source")}</dt><dd>${copy(language, item.maintainerType === "vendor" ? "厂商官方" : "社区项目", item.maintainerType === "vendor" ? "Vendor maintained" : "Community maintained")}</dd></div>${metric ? `<div><dt>${copy(language, "GitHub Stars", "GitHub stars")}</dt><dd>${escape(compact(metric.stars))} · ${copy(language, `快照 ${snapshotDay(item.id)}`, `snapshot ${snapshotDay(item.id)}`)}${staleDay(item.id) ? copy(language, "（仓库当前无法访问）", " (repository currently unavailable)") : ""}</dd></div>` : ""}</dl>
       <div class="tool-aside-actions"><a class="button primary" href="${escape(item.docs)}">${copy(language, "官方文档", "Official docs")} ↗</a>${item.repo ? `<a class="button" href="https://github.com/${escape(item.repo)}">${copy(language, "源码仓库", "Source repository")} ↗</a>` : ""}</div>
       <a class="tool-aside-back" href="${directory}">← ${copy(language, "回到目录", "Back to the directory")}</a>
     </aside>

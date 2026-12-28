@@ -1,6 +1,7 @@
 /** 生成每个工具的独立分享卡 PNG（public/og/tools/），需本机 rsvg-convert。 */
 import categories from "../data/categories.json" with { type: "json" };
 import { catalog } from "../src/catalog-source.ts";
+import { snapshotDay } from "../src/metrics-snapshot.ts";
 import metrics from "../data/metrics.json" with { type: "json" };
 import { readFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -42,7 +43,7 @@ export function cardSvg(item: (typeof catalog)[number]): string {
   const maintained = item.maintainerType === "vendor";
   const subtitle = `${vendor} · ${category} · ${maintained ? "Vendor maintained" : "Community project"}`;
   const metric = repositories[item.id];
-  const snapshot = metrics.fetchedAt.slice(0, 10);
+  const snapshot = snapshotDay(item.id);
   const nameSize = fit(name, 0.58, 880, 84);
   const install = item.install ? `$ ${item.install}` : "";
   const installSize = install ? fit(install, 0.63, 824, 30) : 27;

@@ -77,10 +77,29 @@ export function validateMetrics(snapshot, catalog) {
     catalog.map((item) => item.id).sort(),
     "指标覆盖与目录不符",
   );
+  const byId = new Map(catalog.map((item) => [item.id, item]));
+  for (const [id, record] of Object.entries(snapshot.unavailable)) {
+    assert.equal(
+      byId.get(id)?.repo?.toLowerCase(),
+      record.repo.toLowerCase(),
+      `${id} 不可用登记与目录仓库不符，请运行 pnpm sync`,
+    );
+    assert.equal(
+      snapshot.repositories[id] === null,
+      record.snapshotAt === null,
+      `${id} 旧快照与其日期必须同时存在或同时为空`,
+    );
+    assert(
+      record.snapshotAt === null ||
+        Date.parse(record.snapshotAt) <= Date.parse(snapshot.fetchedAt),
+      `${id} 旧快照日期晚于本次抓取时间`,
+    );
+  }
   for (const item of catalog) {
     const metric = snapshot.repositories[item.id];
     if (!item.repo) assert.equal(metric, null, `${item.id} 不应伪造指标`);
-    else {
+    // 只有同步时明确登记为不可用的仓库，才允许没有指标。
+    else if (metric !== null || !snapshot.unavailable[item.id]) {
       assert(metric, `缺少 ${item.id} 指标，请运行 pnpm sync`);
       assert.equal(
         metric.repo.toLowerCase(),

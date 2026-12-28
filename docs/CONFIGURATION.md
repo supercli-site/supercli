@@ -6,6 +6,8 @@
 
 分类定义在 data/categories.json；完整契约见 data/catalog.schema.json。GitHub 指标包含对应 repo，换仓库后必须手动同步。完整指标契约见 data/metrics.schema.json。
 
+`pnpm sync` 遇到明确失效的仓库（GitHub 返回 404、410 或 451）时只降级该条目：沿用旧指标，没有旧指标则为 null，并在 `data/metrics.json` 的 `unavailable` 登记仓库、状态码和旧指标日期 `snapshotAt`，终端打印警告，其余仓库照常更新。页面对这类条目显示旧快照自己的日期。限流、5xx、断网以及所有仓库同时失效仍会中止同步，原快照不变。仓库恢复后再次同步会自动清除登记；条目去留由维护者决定。
+
 ## 构建与部署
 
 本地端口由 vite.config.ts 指定，默认 5179。静态产物为 dist/。Pages 项目名和兼容日期位于 wrangler.toml；账号用 CLOUDFLARE_ACCOUNT_ID 环境变量指定。凭据使用本机 Wrangler OAuth 或专用 CI Secret，不写入文件。

@@ -15,7 +15,7 @@
 ## 真源与边界
 
 - `data/catalog.json`：收录条目的唯一真源；`data/categories.json`：分类。
-- `data/metrics.json`：带 repo 来源绑定的 GitHub 快照；没有可比仓库的工具为 null，不能编造 Stars。
+- `data/metrics.json`：带 repo 来源绑定的 GitHub 快照；没有可比仓库的工具为 null，不能编造 Stars。仓库 404/410/451 时同步保留旧快照并登记到 `unavailable`，不阻断其他仓库；展示日期用旧快照自己的日期。
 - `data/contributors.json`：带来源绑定的 GitHub 用户快照；取不到就是 null，不能用 0 冒充关注数。署名者头像本地化到 `public/avatars/`，不走 GitHub 直链；缺头像文件会拦构建。
 - `data/recommendations.json`：推荐官评语，逐条绑定工具、推荐者与原帖 Issue；署名须与 `data/community.json` 的 `recommendedBy` 一致，无真实投稿原文就不写评语。
 - 数据契约为 `data/*.schema.json`，验证入口 `scripts/validation.mjs`；同步必须先验证输入再联网或写盘。

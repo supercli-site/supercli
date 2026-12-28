@@ -133,6 +133,10 @@ async function fixture(run) {
         await new Promise((resolve) => setTimeout(resolve, 25));
         return new Response("shared icon");
       }
+      if (String(url).includes("/repos/gone/"))
+        return new Response("{}", { status: 404 });
+      if (String(url).includes("/repos/broken/"))
+        return new Response("{}", { status: 503 });
       return new Response(JSON.stringify({ stargazers_count: 1, forks_count: 0,
         pushed_at: "2026-10-20T00:00:00Z", archived: false, language: "Go",
         license: { spdx_id: "MIT" }, owner: { avatar_url: "https://example.com/avatar?x=1" } }));
@@ -245,4 +249,122 @@ test("sync shares one icon download and exclusive write across different reposit
       "shared icon",
     );
   });
+});
+
+const goneItem = {
+  ...entry,
+  id: "gone-tool",
+  repo: "gone/tool",
+  icon: "gone-tool.png",
+};
+const oldMetric = { ...metric, repo: goneItem.repo, stars: 42 };
+const oldSnapshot = (value, extra = {}) => ({
+  fetchedAt: "2026-10-20T00:00:00.000Z",
+  source: "test",
+  repositories: { [entry.id]: { ...metric, stars: 9 }, [goneItem.id]: value },
+  unavailable: {},
+  ...extra,
+});
+const metricsFile = (cwd) => join(cwd, "data/metrics.json");
+const readMetrics = async (cwd) =>
+  JSON.parse(await readFile(metricsFile(cwd), "utf8"));
+
+test("one missing repository keeps its old snapshot and does not block the others", async () => {
+  await fixture(async ({ cwd, sentinel, sync }) => {
+    const old = { ...oldMetric, pushedAt: "2026-10-01T00:00:00Z" };
+    await writeFile(metricsFile(cwd), JSON.stringify(oldSnapshot(old)));
+    const rows = [goneItem, entry];
+    const result = await sync(rows);
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(result.stderr, /gone-tool: 仓库 gone\/tool 不可用（GitHub 404）/);
+    const snapshot = await readMetrics(cwd);
+    validateMetrics(snapshot, rows);
+    assert.equal(snapshot.repositories[entry.id].stars, 1);
+    assert.deepEqual(snapshot.repositories[goneItem.id], old);
+    assert.deepEqual(snapshot.unavailable, {
+      [goneItem.id]: {
+        repo: goneItem.repo,
+        status: 404,
+        snapshotAt: "2026-10-20T00:00:00.000Z",
+      },
+    });
+    assert(Date.parse(snapshot.fetchedAt) > Date.parse("2026-10-20"));
+    // 明确的 404 不重试。
+    const requests = (await readFile(sentinel, "utf8")).split("\n");
+    assert.equal(requests.filter((url) => url.includes("/gone/")).length, 1);
+
+    // 再次同步不能把旧数据的日期刷新成上次同步时间。
+    const again = await sync(rows);
+    assert.equal(again.status, 0, again.stderr);
+    assert.deepEqual((await readMetrics(cwd)).unavailable, snapshot.unavailable);
+
+    // 仓库恢复后登记自动清除。
+    const restored = { ...goneItem, repo: "back/tool" };
+    const recovery = await sync([restored, entry]);
+    assert.equal(recovery.status, 0, recovery.stderr);
+    assert.deepEqual((await readMetrics(cwd)).unavailable, {});
+  });
+});
+
+test("a stale metric recorded after the full snapshot is not dated before its last push", async () => {
+  await fixture(async ({ cwd, sync }) => {
+    const old = { ...oldMetric, pushedAt: "2026-10-25T12:00:00Z" };
+    await writeFile(metricsFile(cwd), JSON.stringify(oldSnapshot(old)));
+    const result = await sync([goneItem, entry]);
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(
+      (await readMetrics(cwd)).unavailable[goneItem.id].snapshotAt,
+      "2026-10-25T12:00:00.000Z",
+    );
+  });
+});
+
+test("a missing repository without a matching old snapshot becomes null", async () => {
+  for (const old of [null, { ...oldMetric, repo: "previous/repository" }])
+    await fixture(async ({ cwd, sync }) => {
+      if (old)
+        await writeFile(metricsFile(cwd), JSON.stringify(oldSnapshot(old)));
+      const rows = [goneItem, entry];
+      const result = await sync(rows);
+      assert.equal(result.status, 0, result.stderr);
+      const snapshot = await readMetrics(cwd);
+      validateMetrics(snapshot, rows);
+      assert.equal(snapshot.repositories[goneItem.id], null);
+      assert.equal(snapshot.unavailable[goneItem.id].snapshotAt, null);
+      assert.equal(snapshot.repositories[entry.id].stars, 1);
+    });
+});
+
+test("transient failures and a fully missing catalog leave the old snapshot untouched", async () => {
+  for (const [rows, message] of [
+    [[{ ...goneItem, repo: "broken/tool" }, entry], /GitHub 503/],
+    [[goneItem], /所有仓库都返回不可用/],
+  ])
+    await fixture(async ({ cwd, sync }) => {
+      const before = JSON.stringify(oldSnapshot(oldMetric));
+      await writeFile(metricsFile(cwd), before);
+      const result = await sync(rows);
+      assert.notEqual(result.status, 0);
+      assert.match(result.stderr, message);
+      assert.equal(await readFile(metricsFile(cwd), "utf8"), before);
+    });
+});
+
+test("metrics contract only excuses repositories registered as unavailable", () => {
+  const rows = [goneItem, entry];
+  const record = { repo: goneItem.repo, status: 404, snapshotAt: null };
+  const withRecord = (value, change) =>
+    oldSnapshot(value, {
+      unavailable: { [goneItem.id]: { ...record, ...change } },
+    });
+  validateMetrics(withRecord(null, {}), rows);
+  assert.throws(() => validateMetrics(oldSnapshot(null), rows));
+  for (const [value, change] of [
+    [null, { snapshotAt: "2026-10-19T00:00:00Z" }],
+    [oldMetric, {}],
+    [oldMetric, { snapshotAt: "2026-10-21T00:00:00Z" }],
+    [null, { repo: "other/repository" }],
+    [null, { status: 503 }],
+  ])
+    assert.throws(() => validateMetrics(withRecord(value, change), rows));
 });

@@ -58,6 +58,7 @@
   "官方文档": "Official docs",
   "源码仓库": "Source repository",
   "仓库最近推送：": "Latest repository push: ",
+  "仓库当前无法访问，指标为旧快照：": "Repository currently unavailable; metrics are from the snapshot of ",
   "不适用": "Not applicable",
   "· 许可证：": "· License: ",
   "见官方文档": "See official docs",
