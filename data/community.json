@@ -259,6 +259,13 @@
     "evidence": "https://github.com/supercli-site/supercli/commit/3c4e05a9b27baf899eff3ceb49efe58487cdcc38"
   },
   {
+    "id": "wicket",
+    "addedAt": "2026-12-28T16:25:00+08:00",
+    "curatedBy": "webkubor",
+    "recommendedBy": null,
+    "evidence": "https://github.com/supercli-site/supercli/commit/30d76fce860911428799cc73c7437dfbcc79546e"
+  },
+  {
     "id": "ego",
     "addedAt": "2026-10-20T18:04:16+08:00",
     "curatedBy": "webkubor",

@@ -36,6 +36,7 @@
   "lark": "Work with messages, documents, multidimensional tables, calendars, tasks, and other collaboration services.",
   "museav": "Generate and read images, video, and audio from your terminal and manage media assets.",
   "kyvault": "Manage encrypted secrets locally and inject credentials into child processes through aliases.",
+  "wicket": "Local multi-account email client and CLI with approval-gated MCP access controls for AI agents.",
   "ego": "Browser automation for AI agents sharing the user's signed-in browser.",
   "agent-reach": "Connect agents to search and reading tools across content platforms.",
   "path-guard": "Diagnose PATH shadowing, runtime shims, and executable version drift.",

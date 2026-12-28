@@ -108,6 +108,7 @@
       "end": "2026-12-25"
     },
     "hermes": null,
+    "wicket": null,
     "lark": {
       "package": "@larksuite/cli",
       "repo": "larksuite/cli",

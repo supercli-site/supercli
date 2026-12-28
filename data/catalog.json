@@ -481,6 +481,19 @@
     "maintainerType": "community"
   },
   {
+    "id": "wicket",
+    "name": "Wicket",
+    "vendor": "webkubor",
+    "category": "ai",
+    "repo": "webkubor/wicket",
+    "description": "本地多账号邮箱与 TOTP 工具，通过带审批弹窗的 MCP 门禁向 AI Agent 按范围授权读信与起草回复。",
+    "install": "curl -fsSL https://wicket.webkubor.online/install-agent.sh | bash",
+    "docs": "https://wicket.webkubor.online/",
+    "icon": "webkubor.png",
+    "locallyInstalled": true,
+    "maintainerType": "community"
+  },
+  {
     "id": "ego",
     "name": "ego-browser",
     "vendor": "Ego Lite",
