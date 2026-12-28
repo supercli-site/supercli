@@ -192,7 +192,7 @@
     "dyt-ashare-cli": null,
     "facet": {
       "package": "@webkubor/facet",
-      "repo": "webkubor/facet",
+      "repo": null,
       "downloads": 51,
       "start": "2026-11-26",
       "end": "2026-12-25"

@@ -536,10 +536,10 @@
     "name": "Facet",
     "vendor": "webkubor",
     "category": "dev",
-    "repo": "webkubor/facet",
+    "repo": null,
     "description": "Markdown 排版 CLI，将教程与项目简历生成排版考究的 PDF、长图和演讲页。",
     "install": "npm install -g @webkubor/facet",
-    "docs": "https://github.com/webkubor/facet#readme",
+    "docs": "https://www.npmjs.com/package/@webkubor/facet",
     "icon": "facet.svg",
     "maintainerType": "community"
   },
