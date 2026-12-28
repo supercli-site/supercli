@@ -17,7 +17,8 @@
     "typecheck": "tsc --noEmit",
     "sync:usage": "node scripts/sync-usage.mjs",
     "pricing": "node scripts/pricing-sources.mjs",
-    "pricing:check": "node scripts/pricing-sources.mjs --check"
+    "pricing:check": "node scripts/pricing-sources.mjs --check",
+    "check:sources": "node scripts/check-sources.mjs"
   },
   "engines": {
     "node": ">=24"

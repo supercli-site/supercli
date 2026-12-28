@@ -10,6 +10,7 @@
 - `pnpm test` 跑行为及安全回归；`pnpm typecheck` 检查类型。
 - `node scripts/sync.mjs --gh --icons` 手动刷新 GitHub 指标，需本机已登录 gh。
 - `node scripts/sync-contributors.mjs --gh` 手动刷新 GitHub 用户快照（关注数等）与署名者头像（落到 public/avatars/）。
+- `pnpm check:sources` 手动体检目录里每个条目的文档与仓库链接；只读、不写盘、不进构建链，存在 404/410 明确死链时退出码为 1，需人工判断后再改数据。
 
 ## 真源与边界
 
