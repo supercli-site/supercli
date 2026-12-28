@@ -56,8 +56,8 @@ SuperCLI 的做法是**人工收录 + 公开依据**：
 
 | 分类 | 数量 | 示例 |
 | --- | --- | --- |
-| 开发与协作 | 29 | gh · git · pnpm · uv · facet |
-| AI 与 Agent | 17 | claude · codex · gemini · ollama · claude-usage-statusline |
+| 开发与协作 | 28 | gh · git · pnpm · uv |
+| AI 与 Agent | 18 | claude · codex · gemini · ollama · claude-usage-statusline |
 | 云平台 | 13 | wrangler · vercel · supabase · firebase |
 | 终端与效率 | 12 | fzf · bat · fd · zoxide |
 | 安全与分析 | 10 | nmap · nuclei · sqlmap · frida |

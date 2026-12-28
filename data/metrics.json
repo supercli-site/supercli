@@ -94,7 +94,6 @@
     "wget": null,
     "locateme": null,
     "dyt-ashare-cli": {"repo":"renjiegod/dyt-ashare-cli","stars":272,"forks":0,"pushedAt":"2026-10-22T07:00:32Z","archived":false,"language":"Rust","license":"MIT"},
-    "facet": null,
     "reel-kit": {"repo":"webkubor/reel-kit","stars":8,"forks":1,"pushedAt":"2026-12-23T07:26:35Z","archived":false,"language":"Python","license":"MIT"},
     "claude-usage-statusline": {"repo":"webkubor/claude-usage-statusline","stars":0,"forks":1,"pushedAt":"2026-12-11T16:05:17Z","archived":false,"language":"Python","license":"MIT"},
     "gemini-api": null,

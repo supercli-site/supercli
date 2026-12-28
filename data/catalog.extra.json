@@ -532,18 +532,6 @@
     "maintainerType": "community"
   },
   {
-    "id": "facet",
-    "name": "Facet",
-    "vendor": "webkubor",
-    "category": "dev",
-    "repo": null,
-    "description": "Markdown 排版 CLI，将教程与项目简历生成排版考究的 PDF、长图和演讲页。",
-    "install": "npm install -g @webkubor/facet",
-    "docs": "https://www.npmjs.com/package/@webkubor/facet",
-    "icon": "facet.svg",
-    "maintainerType": "community"
-  },
-  {
     "id": "reel-kit",
     "name": "reel-kit",
     "vendor": "webkubor",

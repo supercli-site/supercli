@@ -644,13 +644,6 @@
     "evidence": "https://github.com/supercli-site/supercli/pull/1"
   },
   {
-    "id": "facet",
-    "addedAt": "2026-10-26T18:40:00+08:00",
-    "curatedBy": "webkubor",
-    "recommendedBy": "lunove",
-    "evidence": "https://github.com/supercli-site/supercli/issues/5"
-  },
-  {
     "id": "reel-kit",
     "addedAt": "2026-10-26T18:41:00+08:00",
     "curatedBy": "webkubor",

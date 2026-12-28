@@ -56,8 +56,8 @@ SuperCLI is **manually curated with public evidence**:
 
 | Category | Count | Examples |
 | --- | --- | --- |
-| Development | 29 | gh · git · pnpm · uv · facet |
-| AI & Agents | 17 | claude · codex · gemini · ollama · claude-usage-statusline |
+| Development | 28 | gh · git · pnpm · uv |
+| AI & Agents | 18 | claude · codex · gemini · ollama · claude-usage-statusline |
 | Cloud | 13 | wrangler · vercel · supabase · firebase |
 | Terminal | 12 | fzf · bat · fd · zoxide |
 | Security | 10 | nmap · nuclei · sqlmap · frida |

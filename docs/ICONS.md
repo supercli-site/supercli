@@ -86,7 +86,6 @@
 | gnu.svg | [来源](https://github.com/simple-icons/simple-icons/blob/develop/icons/gnu.svg) |
 | locateme.svg | [来源](https://github.com/simple-icons/simple-icons/blob/develop/icons/locateme.svg) |
 | renjiegod.png | [来源](https://github.com/renjiegod) |
-| facet.svg | 收录时取自 webkubor/facet 仓库 docs/brand/icon.svg（原仓库已不可访问） |
 | reel-kit.svg | [来源](https://github.com/webkubor/reel-kit/blob/main/docs/logo.svg) |
 | claude-usage-statusline.png | [来源](https://github.com/webkubor/claude-usage-statusline/blob/main/assets/logo.png) |
 

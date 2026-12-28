@@ -112,4 +112,5 @@ Google 的 AI Overviews / AI Mode 沿用 SEO 基础要求，不要求专用 AI �
 - 本轮实测（2026-12-28，187 条链接）：ok 182 · dead 2 · blocked 0 · unreachable 3。`dead` 两条都是 `facet`：`https://github.com/webkubor/facet#readme` 与 `https://github.com/webkubor/facet` 均 404；`unreachable` 三条是 `www.gnu.org`（本机 SSL 连接被重置，非站点结论）。`facet` 的仓库已不在账号仓库列表（`gh repo list webkubor` 34 个仓库中无 `facet`，含私有），npm 包 `@webkubor/facet@0.4.1` 仍在（最近 30 天下载 51）。
 - 影响与未处置项：目录里带 repo 的条目必须有指标，`facet` 仓库 404 使 `pnpm sync` 整份快照无法写入，`data/metrics.json` 的 `fetchedAt` 仍停在 2026-10-20T13:19:31.881Z，87 个带 repo 条目的 Stars 页面仍显示旧快照。这是数据口径与 owner 自有项目状态问题，本轮不改数据、不改条目、不改契约，留待 owner 决定（恢复仓库公开 / 改挂 npm 包页面 / 退出目录）。
 - 同日后续：同步改为只降级失效仓库，其余 87 个仓库指标已刷新；owner 决定 `facet` 改挂 npm 包页面，仓库字段置空，不再显示 Stars。
+- 同日最终决定：项目已不存在，owner 决定 `facet` 退出目录，条目、推荐语、图标与分享卡一并移除。
 - 本轮只加检查脚本与文档，未改数据真源、未改页面与构建产物，不涉及收录、排名或 AI 引用结论。
