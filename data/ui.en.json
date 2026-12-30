@@ -499,5 +499,8 @@
   "开源端侧小模型排行榜": "Open on-device model leaderboard",
   "跳到小模型排行": "Skip to model rankings",
   "正在加载模型排行…": "Loading model rankings…",
-  "左右滑动查看完整指标": "Swipe to explore all metrics"
+  "左右滑动查看完整指标": "Swipe to explore all metrics",
+  "核对 v1.21.0 Release、MIT 许可证与 README 功能说明。": "Checked the v1.21.0 release, MIT license, and features documented in the README.",
+  "空 HOME 与 gh 配置下安装；Apple Silicon 签名后二进制与官方原文件校验一致，并运行 --help 与 --version，未启动面板。": "Installed with an empty HOME and gh config; the Apple Silicon signed binary matched the official file, and --help and --version ran without starting the dashboard.",
+  "Release 原文件 SHA256 与清单一致；gh 在 Apple Silicon 上重签后，隔离安装文件与验收副本的 SHA256 一致，并直接运行 --help 与 --version，未启动面板。": "The official release file matched its SHA256 manifest; after gh re-signed it on Apple Silicon, the isolated install and verification copy matched, and --help and --version ran without starting the dashboard."
 }

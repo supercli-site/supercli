@@ -98,5 +98,6 @@
   "openai-api": "OpenAI's official pay-as-you-go API: call GPT and o-series models directly, with no CLI and no subscription quota.",
   "xai-api": "xAI's official pay-as-you-go API: call Grok models directly; the API is OpenAI-compatible, so only the base URL changes.",
   "deepseek-api": "DeepSeek's official pay-as-you-go API: OpenAI and Anthropic compatible formats, so it drops into existing code with a new base URL.",
-  "minimax-api": "MiniMax's official pay-as-you-go API: call MiniMax models directly; Chat Completions is OpenAI-compatible."
+  "minimax-api": "MiniMax's official pay-as-you-go API: call MiniMax models directly; Chat Completions is OpenAI-compatible.",
+  "gh-pull": "Review pull requests across repositories in a local dashboard with saved searches and groups, stacked branch dependencies, CI status, and unresolved review threads."
 }

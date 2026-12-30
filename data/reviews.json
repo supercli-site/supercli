@@ -29,5 +29,36 @@
     "vendor": "renjiegod",
     "maintainerType": "community",
     "description": "面向 A 股历史分钟数据研究的 Rust CLI，支持覆盖查询、分钟同步和本地质量分析。"
+  },
+  {
+    "id": "gh-pull",
+    "repo": "shiqicao/gh-pull",
+    "docs": "https://github.com/shiqicao/gh-pull#readme",
+    "install": "gh extension install shiqicao/gh-pull",
+    "name": "gh-pull",
+    "vendor": "shiqicao",
+    "maintainerType": "community",
+    "description": "在本地网页集中查看跨仓库拉取请求，保存搜索和分组，并查看堆叠依赖、CI 与审查线程状态。",
+    "reviewedAt": "2026-12-30T03:12:02.957Z",
+    "reviewer": "webkubor",
+    "evidence": "https://github.com/supercli-site/supercli/issues/8",
+    "checks": [
+      {
+        "kind": "source",
+        "method": "documentation",
+        "reference": "https://github.com/shiqicao/gh-pull/releases/tag/v1.21.0",
+        "note": "核对 v1.21.0 Release、MIT 许可证与 README 功能说明。",
+        "environment": null,
+        "version": null
+      },
+      {
+        "kind": "installation",
+        "method": "execution",
+        "reference": "https://github.com/shiqicao/gh-pull/releases/download/v1.21.0/SHA256SUMS.txt",
+        "note": "Release 原文件 SHA256 与清单一致；gh 在 Apple Silicon 上重签后，隔离安装文件与验收副本的 SHA256 一致，并直接运行 --help 与 --version，未启动面板。",
+        "environment": "macOS Apple Silicon；env -i、临时空 HOME 与 gh 配置，未登录",
+        "version": "v1.21.0"
+      }
+    ]
   }
 ]

@@ -698,5 +698,12 @@
     "curatedBy": "webkubor",
     "recommendedBy": null,
     "evidence": "https://github.com/supercli-site/supercli/commit/68b8d0044641aec2523260a95ed16f94b0d7baa4"
+  },
+  {
+    "id": "gh-pull",
+    "addedAt": "2026-12-30T03:12:02+08:00",
+    "curatedBy": "webkubor",
+    "recommendedBy": null,
+    "evidence": "https://github.com/supercli-site/supercli/issues/8"
   }
 ]

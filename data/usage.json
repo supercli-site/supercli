@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-30T02:01:45.956Z",
+  "fetchedAt": "2026-12-30T03:05:50.914Z",
   "source": "npm downloads API",
   "packages": {
     "wrangler": {
@@ -197,6 +197,7 @@
     "openai-api": null,
     "xai-api": null,
     "deepseek-api": null,
-    "minimax-api": null
+    "minimax-api": null,
+    "gh-pull": null
   }
 }

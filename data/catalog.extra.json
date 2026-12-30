@@ -674,5 +674,17 @@
       "sdk": "直接用 OpenAI SDK（把 base_url 换成 MiniMax 的地址即可）",
       "pricingSourceId": "minimax"
     }
+  },
+  {
+    "id": "gh-pull",
+    "name": "gh-pull",
+    "vendor": "shiqicao",
+    "category": "dev",
+    "repo": "shiqicao/gh-pull",
+    "description": "在本地网页集中查看跨仓库拉取请求，保存搜索和分组，并查看堆叠依赖、CI 与审查线程状态。",
+    "install": "gh extension install shiqicao/gh-pull",
+    "docs": "https://github.com/shiqicao/gh-pull#readme",
+    "icon": "gh-pull.svg",
+    "maintainerType": "community"
   }
 ]
